@@ -14,15 +14,17 @@ interface HTTPResponse {
 }
 
 export const fetchNotes = async (
-  searchTerm: string,
+  searchTerm?: string,
   page: number = 1,
   perPage: number = 12,
+  tag?: string,
 ) => {
   const response = await instance.get<HTTPResponse>("/notes", {
     params: {
-      search: searchTerm.trim() || undefined,
+      search: searchTerm?.trim() || undefined,
       page,
       perPage,
+      tag,
     },
   });
 
